@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation | Horizon Aventure</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"><h2>Horizon Aventure 🏔️</h2></div>
+    <nav>
+        <a href="../index.html">Accueil</a>
+        <a href="services.html">Expéditions</a>
+        <a href="contact.html">Réservation</a>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Préparez votre prochaine aventure</h2>
+        <div class="contact-container">
+
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="form-group"><label>Nom complet (text) :</label><input type="text" required></div>
+                    <div class="form-group"><label>Email (email) :</label><input type="email" required></div>
+                    <div class="form-group"><label>Numéro d'urgence (tel) :</label><input type="tel"></div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <div class="form-group" style="flex:1;"><label>Date de départ (date) :</label><input type="date"></div>
+                        <div class="form-group" style="flex:1;"><label>Participants (number) :</label><input type="number" min="1" max="15"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Destination souhaitée (radio) :</label>
+                        <label style="font-weight: normal;"><input type="radio" name="dest" value="montagne"> Montagne</label>
+                        <label style="font-weight: normal; margin-left:10px;"><input type="radio" name="dest" value="foret"> Forêt</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Niveau de difficulté souhaité (range 1-10) :</label>
+                        <input type="range" min="1" max="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Activité principale (select) :</label>
+                        <select required>
+                            <option value="">Choisir...</option>
+                            <option value="trek">Trek / Randonnée</option>
+                            <option value="kayak">Kayak / Rafting</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group"><label>Couleur de votre tente si location (color) :</label><input type="color" value="#2e4a3b"></div>
+                    <div class="form-group"><label>Besoins diététiques ou médicaux (textarea) :</label><textarea rows="3"></textarea></div>
+                    <div class="form-group"><label style="font-weight:normal;"><input type="checkbox" required> Je certifie être en bonne condition physique (checkbox)</label></div>
+
+                    <button type="submit">Demander un devis</button>
+                </form>
+            </div>
+
+            <div class="contact-map">
+                <iframe src="http://googleusercontent.com/maps.google.com/3" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Horizon Aventure.</p>
+</footer>
+
+</body>
+</html>
