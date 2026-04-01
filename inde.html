@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes Réponses</title>
+    <style>
+        /* Style général de la page */
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+        }
+
+        h1, h2, h3 { color: #0056b3; }
+        h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 40px; }
+        pre { background-color: #f4f4f4; padding: 10px; border: 1px solid #ddd; overflow-x: auto; }
+        code { font-family: monospace; background-color: #f4f4f4; padding: 2px 4px; }
+        .correct-answer { font-weight: bold; color: green; }
+
+        /* =========================================
+           DÉMOS VISUELLES (Ex 3, 4, 5)
+           ========================================= */
+        /* Ex 3.1 */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 0 50px; background-color: #eee; margin-top: 10px; }
+        .nav-links { display: flex; gap: 15px; list-style: none; }
+
+        /* Ex 3.2 */
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .card { display: flex; flex-direction: column; border: 1px solid #ccc; padding: 10px; background: #fafafa; }
+        .card-link { margin-top: auto; background: #ddd; padding: 5px; text-decoration: none; text-align: center; }
+
+        /* Ex 4.1 */
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 10px; }
+        .grid-cards .card { background: #eee; text-align: center; font-weight: bold; }
+
+        /* Ex 4.2 */
+        .page-layout { display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "header header" "sidebar main" "footer footer"; gap: 5px; margin-top: 10px; }
+        .page-layout > * { background: #eee; border: 1px solid #ccc; padding: 15px; text-align: center; }
+        .header { grid-area: header; }
+        .sidebar { grid-area: sidebar; }
+        .main { grid-area: main; }
+        .footer { grid-area: footer; }
+
+        /* Ex 5 */
+        .container { width: 100%; padding: 15px; box-sizing: border-box; border: 1px dashed #999; margin-top: 10px; }
+        .nav-menu { display: flex; flex-direction: column; gap: 5px; background: #eee; padding: 10px; margin: 0 0 10px 0; list-style: none; }
+        .content { display: block; }
+        .sidebar-ex5 { display: none; background: #ddd; padding: 15px; }
+        .main-ex5 { background: #ccc; padding: 15px; margin-top: 10px; }
+
+        @media (min-width: 768px) {
+            .nav-menu { flex-direction: row; gap: 20px; }
+            .sidebar-ex5 { display: block; width: 250px; margin-top: 0; }
+            .container { display: flex; gap: 30px; }
+            .content { flex: 1; display: flex; gap: 15px; }
+            .main-ex5 { flex: 1; margin-top: 0; }
+        }
+
+        /* =========================================
+           VRAIE DÉMO EXERCICE 6 (Variables)
+           ========================================= */
+        .demo-theme {
+            --demo-bg: white;
+            --demo-text: black;
+            background-color: var(--demo-bg);
+            color: var(--demo-text);
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .demo-theme.dark {
+            --demo-bg: black;
+            --demo-text: white;
+        }
+
+        /* =========================================
+           VRAIE DÉMO EXERCICE 7 (Animations)
+           ========================================= */
+        .btn-demo {
+            display: inline-block;
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+        .btn-demo:hover {
+            background: red;
+        }
+
+        .spinner-demo {
+            width: 30px;
+            height: 30px;
+            border: 4px solid gray;
+            border-top: 4px solid blue;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<h1> Exercices HTML/CSS</h1>
+
+<h2>Exercice 1 : Sélecteurs et spécificité</h2>
+<h3>1.1 Sélecteurs</h3>
+<ul>
+    <li><strong>Tous les liens :</strong> <code>.main-nav a</code></li>
+    <li><strong>Lien actif :</strong> <code>.main-nav a.active</code></li>
+    <li><strong>Article featured :</strong> <code>article.post.featured</code></li>
+    <li><strong>Premier paragraphe :</strong> <code>article p:first-of-type</code></li>
+    <li><strong>Éléments pairs :</strong> <code>.main-nav li:nth-child(even)</code></li>
+</ul>
+
+<h3>1.2 Spécificité</h3>
+<ol>
+    <li><strong>Ordre croissant :</strong> <code>p</code> &lt; <code>.text</code> &lt; <code>p.text</code> &lt; <code>#main</code> &lt; <code>#main .text p</code></li>
+    <li><strong>En cas d'égalité :</strong> C'est la dernière règle écrite dans le code qui gagne.</li>
+    <li><strong>Pourquoi éviter !important :</strong> Parce que cela gagne toujours, il doit être utilisé en dernier recours pour ne pas casser la cascade.</li>
+</ol>
+
+<h2>Exercice 2 : Box Model</h2>
+<h3>2.1 Comprendre le Box Model</h3>
+<ul>
+    <li><strong>1/ content-box :</strong> 300px (width) + 20px+20px (padding) + 5px+5px (border) = <strong>350px</strong>.</li>
+    <li><strong>2/ border-box :</strong> Seulement la width donc <strong>300px</strong>.</li>
+    <li><strong>3/ Reset CSS universel :</strong>
+        <pre><code>box-sizing: border-box;</code></pre>
+    </li>
+</ul>
+
+<h3>2.2 Centrer un élément</h3>
+<pre><code>body {
+    justify-content: center;
+    align-items: center;
+}
+.box {
+    width: 600px;
+    padding: 40px;
+    border: 10px solid #333;
+}</code></pre>
+
+<h2>Exercice 3 : Flexbox & Grid</h2>
+<h3>3.1 Barre de navigation</h3>
+<pre><code>.navbar {
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}</code></pre>
+<nav class="navbar">
+    <div class="logo">MonSite</div>
+    <ul class="nav-links">
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<h3>3.2 Cartes de même hauteur</h3>
+<pre><code>.cards {
+    grid-template-columns: repeat(3, 1fr);
+}
+.card {
+    flex-direction: column;
+}
+.card-link {
+    margin-top: auto;
+}</code></pre>
+<div class="cards">
+    <div class="card">
+        <h3>Carte 1</h3>
+        <p>Contenu court.</p>
+        <a href="#" class="card-link">En savoir plus</a>
+    </div>
+    <div class="card">
+        <h3>Carte 2</h3>
+        <p>Contenu beaucoup plus long pour tester l'alignement vertical des boutons.</p>
+        <a href="#" class="card-link">En savoir plus</a>
+    </div>
+    <div class="card">
+        <h3>Carte 3</h3>
+        <p>Contenu moyen.</p>
+        <a href="#" class="card-link">En savoir plus</a>
+    </div>
+</div>
+
+<h2>Exercice 4 : CSS Grid</h2>
+<h3>4.1 Grille de cartes adaptative</h3>
+<pre><code>.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}</code></pre>
+<div class="grid-cards">
+    <div class="card">Carte 1</div>
+    <div class="card">Carte 2</div>
+    <div class="card">Carte 3</div>
+    <div class="card">Carte 4</div>
+    <div class="card">Carte 5</div>
+    <div class="card">Carte 6</div>
+</div>
+
+<h3>4.2 Layout complet avec Grid Areas</h3>
+<pre><code>.page-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+}</code></pre>
+<div class="page-layout">
+    <header class="header">Header</header>
+    <nav class="sidebar">Sidebar</nav>
+    <main class="main">Contenu principal</main>
+    <footer class="footer">Footer</footer>
+</div>
+
+<h2>Exercice 5 : Responsive (Mobile First)</h2>
+<pre><code>@media (min-width: 768px) {
+    .nav-menu { flex-direction: row; gap: 20px; }
+    .sidebar { display: block; width: 250px; }
+    .container { display: flex; gap: 30px; }
+    .content { flex: 1; }
+}</code></pre>
+<div class="container">
+    <ul class="nav-menu">
+        <li>Accueil</li>
+        <li>Services</li>
+    </ul>
+    <div class="content">
+        <div class="sidebar-ex5">Sidebar (Cachée sur mobile)</div>
+        <div class="main-ex5">Contenu principal</div>
+    </div>
+</div>
+
+<h2>Exercice 6 : Variables CSS et thèmes</h2>
+
+<div id="boite-test" class="demo-theme">
+    <h3>hello</h3>
+    <button onclick="document.getElementById('boite-test').classList.toggle('dark')">changer le thème</button>
+</div>
+
+<h2>Exercice 7 : Transitions et animations</h2>
+
+<h3>7.1 Bouton animé</h3>
+<a href="#" class="btn-demo">Passe la souris ici !</a>
+
+<h3>7.2 Animation de chargement</h3>
+<div class="spinner-demo"></div>
+
+<h2>Exercice 8 : Quiz de révision</h2>
+<ol>
+    <li>Quel sélecteur a la spécificité la plus haute ? <br> <span class="correct-answer">b) #header a</span></li>
+    <li>Avec box-sizing: border-box, un élément avec width: 200px et padding: 20px a une largeur totale de : <br> <span class="correct-answer">b) 200px</span></li>
+    <li>Pour centrer un élément verticalement et horizontalement avec Flexbox : <br> <span class="correct-answer">c) justify-content: center ET align-items: center</span></li>
+    <li>La valeur 1fr en CSS Grid signifie : <br> <span class="correct-answer">b) 1 fraction de l'espace disponible</span></li>
+    <li>L'approche "Mobile First" utilise : <br> <span class="correct-answer">b) min-width dans les media queries</span></li>
+</ol>
+
+</body>
+</html>
